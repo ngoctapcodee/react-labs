@@ -1,3 +1,14 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
 @font-face {
   font-family: 'Pacifico';
   src: url('./assets/fonts/Pacifico-Regular.ttf') format('truetype');
