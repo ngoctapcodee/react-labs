@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" role="img" aria-label="Sparkling Blue Diamond">
+  <defs>
+    <linearGradient id="crownCenter" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0FDFF"/>
+      <stop offset="50%" stop-color="#A5F3FC"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="crownLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#7DD3FC"/>
+    </linearGradient>
+    <linearGradient id="crownRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#BAE6FD"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <linearGradient id="pavilionLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#0C4A6E"/>
+    </linearGradient>
+    <linearGradient id="pavilionCenter" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="60%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#0369A1"/>
+    </linearGradient>
+    <linearGradient id="pavilionRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7DD3FC"/>
+      <stop offset="100%" stop-color="#075985"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Soft reflection shadow -->
+  <ellipse cx="160" cy="258" rx="74" ry="10" fill="#000000" opacity="0.25"/>
+
+  <!-- Diamond body -->
+  <g stroke="#E0F2FE" stroke-opacity="0.55" stroke-width="1.5" stroke-linejoin="round">
+    <!-- Crown facets -->
+    <polygon points="82,42 238,42 212,102 108,102" fill="url(#crownCenter)"/>
+    <polygon points="82,42 108,102 28,102" fill="url(#crownLeft)"/>
+    <polygon points="238,42 292,102 212,102" fill="url(#crownRight)"/>
+    <!-- Inner crown highlights -->
+    <polygon points="82,42 160,42 108,102" fill="#FFFFFF" opacity="0.35"/>
+    <polygon points="160,42 238,42 212,102" fill="#BAE6FD" opacity="0.3"/>
+    <!-- Pavilion facets -->
+    <polygon points="28,102 108,102 160,242" fill="url(#pavilionLeft)"/>
+    <polygon points="108,102 212,102 160,242" fill="url(#pavilionCenter)"/>
+    <polygon points="212,102 292,102 160,242" fill="url(#pavilionRight)"/>
+    <!-- Center facet specular sheen -->
+    <polygon points="108,102 160,102 160,242" fill="#FFFFFF" opacity="0.16"/>
+  </g>
+
+  <!-- Sparkles -->
+  <g fill="#FFFFFF" filter="url(#glow)">
+    <path d="M52 28 L55 38 L65 41 L55 44 L52 54 L49 44 L39 41 L49 38 Z"/>
+    <path d="M270 50 L272 57 L279 59 L272 61 L270 68 L268 61 L261 59 L268 57 Z" opacity="0.9"/>
+    <path d="M160 12 L162 20 L170 22 L162 24 L160 32 L158 24 L150 22 L158 20 Z" opacity="0.85"/>
+  </g>
+</svg>
