@@ -4,7 +4,7 @@ A branching choose-your-own-adventure story app built with React and Vite, separ
 
 ## Features
 - Branching story graph with 2 choices per step and 3 distinct endings
-- Story data (`src/data/storyData.js`) cleanly separated from state logic (`src/logic/useStory.js`)
+- Story data (`STORY_NODES`) and traversal logic (`useStory`) cleanly separated inside `src/App.jsx`
 - Custom bundled SVG night-sky backdrop
 - Restart option available at endings and in the header
 
