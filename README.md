@@ -3,7 +3,7 @@
 A 7-key musical xylophone built with React and Vite. Each colored bar is rendered from a data array and plays a bundled `.wav` note (C4–B4) using the browser's `Audio` API.
 
 ## Features
-- 7 colored xylophone bars rendered dynamically from `src/data/keys.js`
+- 7 colored xylophone bars rendered dynamically from a data array in `src/App.jsx`
 - Bundled harmonic `.wav` sound files (`note1.wav`–`note7.wav`) played via `new Audio(...)`
 - Click/tap support plus keyboard shortcuts (`1` through `7`)
 - Responsive full-height layout
