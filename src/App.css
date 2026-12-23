@@ -1,0 +1,230 @@
+.bmi-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #0a0e21;
+  color: #ffffff;
+}
+
+.bmi-header {
+  text-align: center;
+  padding: 1rem 1.25rem;
+  background: #0a0e21;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.bmi-header h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  letter-spacing: 0.12em;
+}
+
+.bmi-grid,
+.result-main {
+  flex: 1;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.reusable-card {
+  background: #1d1e33;
+  border-radius: 14px;
+  padding: 1.35rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 2px solid transparent;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+
+.card-clickable {
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.card-clickable:hover {
+  background: #252742;
+}
+
+.card-active {
+  background: #252742;
+  border-color: #eb1555;
+}
+
+.gender-card {
+  gap: 0.65rem;
+  min-height: 142px;
+}
+
+.gender-icon {
+  color: #e2e8f0;
+  display: inline-flex;
+}
+
+.card-active .gender-icon {
+  color: #ffffff;
+}
+
+.card-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #8d8e98;
+}
+
+.card-active .card-label {
+  color: #ffffff;
+}
+
+.height-card {
+  gap: 0.5rem;
+  padding: 1.5rem 1.4rem;
+}
+
+.metric-value {
+  font-size: clamp(2.4rem, 7vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0.2rem 0;
+}
+
+.metric-unit {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #8d8e98;
+  margin-left: 0.2rem;
+}
+
+.height-slider {
+  width: 100%;
+  accent-color: #eb1555;
+  cursor: pointer;
+  margin-top: 0.4rem;
+}
+
+.slider-ticks {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: #8d8e98;
+}
+
+.counter-card {
+  gap: 0.4rem;
+}
+
+.counter-buttons {
+  display: flex;
+  gap: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+.round-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: #4c4f5e;
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.round-btn:hover:not(:disabled) {
+  background: #5f6375;
+}
+
+.round-btn:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.round-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.result-heading {
+  margin: 0.25rem 0 0;
+  font-size: clamp(1.75rem, 5vw, 2.35rem);
+}
+
+.result-card {
+  flex: 1;
+  gap: 1.1rem;
+  padding: 2rem 1.5rem;
+}
+
+.result-category {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.result-number {
+  font-size: clamp(4rem, 14vw, 5.5rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.result-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  color: #94a3b8;
+  font-size: 0.92rem;
+}
+
+.result-interpretation {
+  margin: 0.5rem 0 0;
+  max-width: 420px;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: #e2e8f0;
+}
+
+.bottom-action-btn {
+  width: 100%;
+  border: none;
+  background: #eb1555;
+  color: #ffffff;
+  padding: 1.25rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+
+.bottom-action-btn:hover {
+  filter: brightness(1.08);
+}
+
+@media (max-width: 420px) {
+  .two-col {
+    gap: 0.75rem;
+  }
+  .round-btn {
+    width: 42px;
+    height: 42px;
+  }
+}
