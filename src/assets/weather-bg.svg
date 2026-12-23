@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="climaSky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="50%" stop-color="#1E3A5F"/>
+      <stop offset="100%" stop-color="#0E7490"/>
+    </linearGradient>
+    <radialGradient id="sunHalo" cx="82%" cy="18%" r="28%">
+      <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#7DD3FC" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#climaSky)"/>
+  <rect width="1200" height="800" fill="url(#sunHalo)"/>
+  <g fill="#FFFFFF" opacity="0.08">
+    <ellipse cx="260" cy="210" rx="190" ry="52"/>
+    <ellipse cx="340" cy="190" rx="130" ry="44"/>
+    <ellipse cx="920" cy="340" rx="220" ry="56"/>
+    <ellipse cx="830" cy="320" rx="140" ry="42"/>
+  </g>
+</svg>
