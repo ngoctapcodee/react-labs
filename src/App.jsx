@@ -1,9 +1,75 @@
 import { useCallback, useEffect, useState } from 'react'
 import weatherBg from './assets/weather-bg.svg'
-import { fetchWeatherByCity, fetchWeatherByCoords } from './services/weatherApi'
-import { getWeatherAdvice, getWeatherIcon } from './utils/weatherHelpers'
 import './App.css'
 
+// Weather API Logic
+const BASE_URL = 'https://api.openweathermap.org/data/2.5/weather'
+
+function getApiKey() {
+  const key = import.meta.env.VITE_OWM_API_KEY?.trim()
+  if (!key || key === 'your_openweathermap_api_key_here') {
+    throw new Error(
+      'Missing OpenWeatherMap API key. Copy .env.example to .env and set VITE_OWM_API_KEY.'
+    )
+  }
+  return key
+}
+
+async function requestWeather(params) {
+  const apiKey = getApiKey()
+  const searchParams = new URLSearchParams({
+    ...params,
+    appid: apiKey,
+    units: 'metric',
+  })
+
+  const response = await fetch(`${BASE_URL}?${searchParams.toString()}`)
+
+  if (!response.ok) {
+    if (response.status === 401) {
+      throw new Error('Invalid OpenWeatherMap API key. Check VITE_OWM_API_KEY in .env.')
+    }
+    if (response.status === 404) {
+      throw new Error('City not found. Please check the spelling and try again.')
+    }
+    throw new Error(`Weather request failed (${response.status}). Please try again.`)
+  }
+
+  return response.json()
+}
+
+function fetchWeatherByCity(city) {
+  const trimmed = city.trim()
+  if (!trimmed) {
+    return Promise.reject(new Error('Please enter a city name.'))
+  }
+  return requestWeather({ q: trimmed })
+}
+
+function fetchWeatherByCoords(lat, lon) {
+  return requestWeather({ lat: String(lat), lon: String(lon) })
+}
+
+// Display Helpers
+function getWeatherIcon(conditionId) {
+  if (conditionId < 300) return '⛈️'
+  if (conditionId < 400) return '🌦️'
+  if (conditionId < 600) return '🌧️'
+  if (conditionId < 700) return '❄️'
+  if (conditionId < 800) return '🌫️'
+  if (conditionId === 800) return '☀️'
+  if (conditionId <= 804) return '☁️'
+  return '🌤️'
+}
+
+function getWeatherAdvice(tempCelsius) {
+  if (tempCelsius >= 28) return 'Stay hydrated and wear light, breathable clothes.'
+  if (tempCelsius >= 20) return 'Pleasant weather — great time for a walk outside.'
+  if (tempCelsius >= 12) return 'A light jacket or sweater will keep you comfortable.'
+  return 'Bundle up warm with a coat, scarf, and gloves.'
+}
+
+// Component
 export default function App() {
   const [cityInput, setCityInput] = useState('')
   const [weather, setWeather] = useState(null)
