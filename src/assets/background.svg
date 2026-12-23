@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0B1026"/>
+      <stop offset="55%" stop-color="#1E1B4B"/>
+      <stop offset="100%" stop-color="#312E81"/>
+    </linearGradient>
+    <radialGradient id="moonGlow" cx="78%" cy="22%" r="22%">
+      <stop offset="0%" stop-color="#E0E7FF" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#E0E7FF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <rect width="1200" height="800" fill="url(#moonGlow)"/>
+  <circle cx="940" cy="170" r="46" fill="#EEF2FF" opacity="0.88"/>
+  <g fill="#FFFFFF" opacity="0.75">
+    <circle cx="140" cy="110" r="2"/>
+    <circle cx="260" cy="70" r="1.5"/>
+    <circle cx="410" cy="150" r="2.2"/>
+    <circle cx="580" cy="90" r="1.8"/>
+    <circle cx="710" cy="140" r="1.5"/>
+    <circle cx="1060" cy="95" r="2"/>
+    <circle cx="840" cy="80" r="1.6"/>
+    <circle cx="320" cy="220" r="1.4"/>
+    <circle cx="640" cy="240" r="2"/>
+    <circle cx="180" cy="290" r="1.5"/>
+  </g>
+  <path d="M0 620 L180 470 L360 580 L560 420 L780 570 L980 440 L1200 590 L1200 800 L0 800 Z" fill="#1E1B4B" opacity="0.8"/>
+  <path d="M0 690 L220 560 L440 650 L680 530 L920 640 L1200 550 L1200 800 L0 800 Z" fill="#0F172A" opacity="0.95"/>
+</svg>
