@@ -1,6 +1,67 @@
-import { useQuiz } from './logic/useQuiz'
+import { useState } from 'react'
 import './App.css'
 
+// Data
+const QUESTIONS = [
+  { id: 1, text: 'Some cats are actually allergic to humans.', answer: true },
+  { id: 2, text: 'You can lead a cow down stairs but not up stairs.', answer: false },
+  { id: 3, text: 'Approximately one quarter of human bones are in the feet.', answer: true },
+  { id: 4, text: 'A slug’s blood is green.', answer: true },
+  { id: 5, text: 'Buzz Aldrin’s mother’s maiden name was "Moon".', answer: true },
+  { id: 6, text: 'It is illegal to pee in the Ocean in Portugal.', answer: true },
+  {
+    id: 7,
+    text: 'No piece of square dry paper can be folded in half more than 7 times.',
+    answer: false,
+  },
+  {
+    id: 8,
+    text: 'In London, UK, if you happen to die in the House of Parliament, you are technically entitled to a state funeral.',
+    answer: true,
+  },
+  {
+    id: 9,
+    text: 'The loudest sound produced by any animal is 188 decibels. That animal is the African Elephant.',
+    answer: false,
+  },
+  { id: 10, text: 'Google was originally called "Backrub".', answer: true },
+]
+
+// Quiz Logic Hook
+function useQuiz(questions) {
+  const [currentIndex, setCurrentIndex] = useState(0)
+  const [results, setResults] = useState([])
+
+  const totalQuestions = questions.length
+  const isFinished = currentIndex >= totalQuestions
+  const currentQuestion = isFinished ? null : questions[currentIndex]
+  const score = results.filter(Boolean).length
+
+  const answerQuestion = (userChoice) => {
+    if (isFinished) return
+    const isCorrect = userChoice === currentQuestion.answer
+    setResults((prev) => [...prev, isCorrect])
+    setCurrentIndex((prev) => prev + 1)
+  }
+
+  const restartQuiz = () => {
+    setCurrentIndex(0)
+    setResults([])
+  }
+
+  return {
+    currentQuestion,
+    currentIndex,
+    totalQuestions,
+    results,
+    score,
+    isFinished,
+    answerQuestion,
+    restartQuiz,
+  }
+}
+
+// UI Components
 function ResultIcon({ correct }) {
   if (correct) {
     return (
@@ -31,7 +92,7 @@ export default function App() {
     isFinished,
     answerQuestion,
     restartQuiz,
-  } = useQuiz()
+  } = useQuiz(QUESTIONS)
 
   const percentage = Math.round((score / totalQuestions) * 100)
 

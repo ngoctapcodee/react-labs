@@ -3,7 +3,7 @@
 A True/False trivia quiz app built with React and Vite, with question data cleanly separated from quiz state logic.
 
 ## Features
-- Separated data (`src/data/questions.js`) and quiz hook (`src/logic/useQuiz.js`)
+- Question data (`QUESTIONS`) and quiz logic (`useQuiz`) cleanly separated inside `src/App.jsx`
 - Real-time scorekeeper with green check (correct) and red cross (wrong) icons
 - End-of-quiz summary screen with total score and restart button
 - Responsive dark UI
